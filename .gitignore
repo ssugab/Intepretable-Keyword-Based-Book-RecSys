@@ -1,0 +1,24 @@
+# Models & embeddings
+models/
+*.bin
+*.npy
+*.pkl
+*.pt
+*.sqlite3
+
+# ChromaDB
+chromadb/
+chroma/
+*.sqlite3
+*.bin
+
+# Datasets
+data/
+data_50k/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Cache
+__pycache__/
+cache/
