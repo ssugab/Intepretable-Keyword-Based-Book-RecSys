@@ -26,7 +26,7 @@ The model is trained on the **UCSD Goodreads 5-Core Dataset**, which has been he
 ## 🚀 How to Run
 1. Clone this repository:
    ```bash
-   git clone https://github.com/yourusername/Interpretable-Keyword-Based-Book-RecSys.git
+   git clone https://github.com/ssugab/Interpretable-Keyword-Based-Book-RecSys.git
    ```
 2. Install the required dependencies:
    ```bash
@@ -49,6 +49,6 @@ The model is trained on the **UCSD Goodreads 5-Core Dataset**, which has been he
 - **UI & Visualization:** `ipywidgets`, `matplotlib`
 
 ## 👨‍💻 Author
-**[Your Name / Bagus]**  
+**[Bagus Satrio]**  
 *Data Science / Machine Learning Enthusiast*  
 [LinkedIn Profile] | [Portfolio Website]
