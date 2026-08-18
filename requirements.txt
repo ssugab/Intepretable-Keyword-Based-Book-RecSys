@@ -1,0 +1,9 @@
+pandas
+numpy
+rank_bm25
+interpret
+scikit-learn
+matplotlib
+seaborn
+ipywidgets
+jupyter
