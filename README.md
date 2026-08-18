@@ -17,11 +17,18 @@ This project bridges that gap by combining:
 - **Explainable AI (XAI):** Every single recommendation can be audited. The model provides a clear, quantitative breakdown (Local Explanation) of exactly which features pushed a book up or down the rankings.
 - **Robust to Cold-Start:** Demonstrated resilience even when primary features (like popularity) are ablated or completely missing.
 
-## 📊 Dataset
-The model is trained on the **UCSD Goodreads 5-Core Dataset**, which has been heavily preprocessed to handle extreme sparsity and feature skewness.
-- **Interactions:** ~13.4 Million Rows
-- **Books:** ~61,000 Unique Titles
-- *(Note: Due to size constraints, the dataset is not included in this repository. You can download the original datasets from [UCSD Book Graph](https://sites.google.com/eng.ucsd.edu/ucsdbookgraph/home))*
+## 📊 Dataset & Preprocessing
+The model is trained on the **UCSD Goodreads Dataset**. To ensure model reliability and simulate real-world conditions, the raw data underwent rigorous preprocessing:
+
+1. **5-Core Filtering (Data Padat):** 
+   The raw interaction data is extremely sparse. We applied K-Core filtering ($k=5$) to retain only users who have rated at least 5 books, and books that have received at least 5 ratings. 
+   - **Result:** Shrunk the dataset to a dense **~13.4 Million interactions** and **~61,000 unique books**. This is the primary dataset used to train the EBM.
+
+2. **Cold-Start Subset Extraction (Buku Baru):**
+   To test the system's robustness against the "Cold-Start" problem (books with no popularity metrics), we created a custom Python script (`examples/create_buku_baru_subset.py`). This script extracts books with $<5$ ratings directly from the raw, unfiltered dataset.
+   - **Result:** Successfully isolated books that act as perfect test subjects for ablation scenarios, proving EBM's capability to score items based purely on metadata when interaction history is absent.
+
+*(Note: Due to size constraints, the `.json` and `.csv` datasets are not included in this repository. You can download the raw datasets from [UCSD Book Graph](https://sites.google.com/eng.ucsd.edu/ucsdbookgraph/home) and run the provided scripts to reproduce the subsets).*
 
 ## 🚀 How to Run
 1. Clone this repository:
